@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#4A0F26">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noor &amp; Tahera · Wedding Invitation</title>
@@ -517,10 +518,18 @@ html.locked,html.locked body{overflow:hidden;height:100%}
 @media (max-height:700px){.lantern{top:60px}.cover .cover-in .seal{margin-top:12px}}
 @media (max-width:340px){.c-names .nm{font-size:36px}.c-when{letter-spacing:.2em}}
 
+/* final colour is fixed: no colour button */
+.fab #theme{display:none}
+/* calendar */
+.cal-lead{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--on-dark-muted);margin:16px 0 12px}
+.cal-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 10px}
+.cal-row .btn{min-height:50px;padding:12px 20px;font-size:11.5px;letter-spacing:.2em}
+.btn[hidden]{display:none}
+
 </style>
-<style id="theme-vars">:root{--dark:#0E3B2E;--dark-2:#154A3A;--tint:#F1EFE6;--on-dark:#F4F0E4;--on-dark-muted:#CFC4A3;--ink:#223229;--muted:#6E6F5E;}</style>
+<style id="theme-vars">:root{--dark:#4A0F26;--dark-2:#5B1A33;--tint:#F4ECEE;--on-dark:#F6EEF0;--on-dark-muted:#D9C4CB;--ink:#3B2630;--muted:#7D6A73;}</style>
 </head>
-<body class="theme-gold">
+<body class="theme-classic">
 <div class="wrap">
 
 <!-- 1 · Cover: names inside a gold mihrab arch; tap the seal to open the drapes -->
@@ -689,7 +698,9 @@ html.locked,html.locked body{overflow:hidden;height:100%}
     <div><div class="n" data-cd="m">00</div><div class="l">Minutes</div></div>
     <div><div class="n" data-cd="s">00</div><div class="l">Seconds</div></div>
   </div>
-  <button class="btn cal" type="button" id="cal">Add to calendar</button>
+  <p class="cal-lead">Save the date in your calendar</p>
+  <div class="cal-row"><a class="btn" id="gcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding+of+Noor+%26+Tahera&amp;dates=20270109T133000Z/20270109T170000Z&amp;details=Nikah%2C+dinner+and+duas+with+both+families.&amp;location=Bonanza+Port+Restaurant%2C+Bandar+Bhavan%2C+Port+Colony+Road%2C+Main+Gate%2C+Chattogram+4100">Google Calendar</a><a class="btn" id="ical" href="wedding.ics">iPhone / Outlook</a></div>
+  <button class="btn cal" type="button" id="cal" hidden>Add to calendar</button>
   <svg class="bow" style="transform:scaleY(-1)" width="260" height="70" viewBox="0 0 260 70" aria-hidden="true">
     <path d="M130 36 c-10 -14 -30 -14 -34 0 c-4 14 20 14 34 0 c10 -14 30 -14 34 0 c4 14 -20 14 -34 0 Z"/>
     <path d="M130 36 c-6 10 -10 20 -4 30 M130 36 c6 10 10 20 4 30"/>
@@ -904,7 +915,7 @@ html.locked,html.locked body{overflow:hidden;height:100%}
   });
 
   /* themes */
-  var ti = 0;
+  var ti = 1;
   $('#theme').addEventListener('click', function () {
     ti = (ti + 1) % THEMES.length;
     var t = THEMES[ti];

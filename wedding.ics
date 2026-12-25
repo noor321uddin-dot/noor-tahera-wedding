@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Noor & Tahera//Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:noor-tahera-20270109@invite
+DTSTAMP:20261225T000000Z
+DTSTART:20270109T133000Z
+DTEND:20270109T170000Z
+SUMMARY:Wedding of Noor & Tahera
+LOCATION:Bonanza Port Restaurant\, Bandar Bhavan\, Port Colony Road\, Main Gate\, Chattogram 4100
+DESCRIPTION:Nikah\, dinner and duas with both families. 7:30 PM Bangladesh time.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Noor & Tahera wedding tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR
