@@ -184,7 +184,7 @@ p.copy{max-width:36ch;margin:0 auto}
 /* reveal + misc */
 [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 [data-reveal].is-in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}.cover .drape,.cover .seal,.cover .tag-date{animation:none;opacity:1}.cover .drape.l{transform:translateX(-50%)}.cover .drape.r{transform:scaleX(-1) translateX(-50%)}.cover .seal{transform:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){[data-reveal]{opacity:1;transform:none;transition:none}.cover .drape,.cover .seal,.cover .tag-date{animation:none;opacity:1}.cover .drape.l{transform:translateX(-50%)}.cover .drape.r{transform:scaleX(-1) translateX(-50%)}.cover .seal{transform:none}}
 .tag{position:fixed;left:50%;top:10px;transform:translateX(-50%);white-space:nowrap;font-size:10px;letter-spacing:.2em;text-transform:uppercase;background:rgba(59,38,48,.75);color:#F6F1EA;padding:6px 12px;border-radius:999px;z-index:10;pointer-events:none}
 
 /* ---------- Treatment themes (structure stays the video's) ---------- */
@@ -382,7 +382,7 @@ html.locked,html.locked body{overflow:hidden;height:100%}
 .theme-gold{--petal:#E3C784}
 .theme-night{--petal:#DDE1E8}
 
-@media (prefers-reduced-motion:reduce){.flip .in{transition:none}.cover .seal{animation:none!important;opacity:1}.petals{display:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.flip .in{transition:none}.cover .seal{animation:none!important;opacity:1}.petals{display:none}}
 
 /* ===== Richer pass: names on the cover, mihrab arch, jaali lattice, date block ===== */
 :root{--accent:#C9A96A;--accent-ink:#8C6A2B;
@@ -716,7 +716,8 @@ html.locked,html.locked body{overflow:hidden;height:100%}
   ];
 
   var $ = function (s) { return document.querySelector(s); };
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The opening is tap-driven and the owner wants it on every device, so the phone's 'remove animations' setting is not used.
+  var reduced = false;
   var root = document.documentElement;
 
   /* toast */

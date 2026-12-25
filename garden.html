@@ -103,7 +103,7 @@ h2{font-family:var(--f-head);font-weight:400;font-size:38px;line-height:1.1;marg
 /* entrance: visible by default, lifted only when JS can reveal */
 .can-reveal [data-reveal]>*{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .can-reveal [data-reveal].is-in>*{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.flip .in{transition:none}.petals{display:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.flip .in{transition:none}.petals{display:none}}
 
 /* drawn sketches, as in the Lace card */
 .sk{display:block;margin:0 auto;fill:none;stroke:var(--sk,var(--accent-ink));stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
@@ -227,7 +227,7 @@ h2{font-family:var(--f-head);font-weight:400;font-size:38px;line-height:1.1;marg
 .map{padding:6px;background:#FFFDF8;border:1px solid var(--accent);border-radius:16px;box-shadow:0 16px 26px -18px rgba(50,70,50,.5)}
 .map iframe{border-radius:10px}
 .sig{line-height:1.3}
-@media (prefers-reduced-motion:reduce){.garland,.seal,.cue svg{animation:none}.closed{display:none}.cover-in{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.garland,.seal,.cue svg{animation:none}.closed{display:none}.cover-in{opacity:1;transform:none}}
 .deco.bunch{width:74px;height:74px}
 .deco.bunch.tl-c{left:-6px;top:-6px}
 .deco.bunch.br-c{right:-6px;bottom:-6px;transform:rotate(180deg)}
@@ -436,7 +436,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var root = document.documentElement;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The opening is tap-driven and the owner wants it on every device, so the phone's 'remove animations' setting is not used.
+  var reduced = false;
 
   var toastT;
   function toast(msg) {
